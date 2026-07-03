@@ -8,7 +8,8 @@ void clearInputBuffer(void) {
 }
 
 void printHeader(const char *title) {
-    printf("\n========================================\n");
+    printf("\n");
+    printf("========================================\n");
     int len = strlen(title);
     int padding = (40 - len) / 2;
     for (int i = 0; i < padding; i++) {
@@ -19,9 +20,9 @@ void printHeader(const char *title) {
 }
 
 void printError(const char *msg) {
-    printf("[ERROR] %s\n", msg);
+    printf("\n[ERROR] %s\n", msg);
 }
 
 void printSuccess(const char *msg) {
-    printf("[SUCCESS] %s\n", msg);
+    printf("\n[SUCCESS] %s\n", msg);
 }
