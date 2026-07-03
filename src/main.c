@@ -1,3 +1,11 @@
+/**
+ * Bank Account Management System
+ * 
+ * A console-based C application that demonstrates strong programming 
+ * fundamentals including File I/O, Structs, Arrays, Pointers, and 
+ * Dynamic Memory Allocation.
+ */
+
 #include <stdio.h>
 #include <stdlib.h>
 #include "operations.h"
