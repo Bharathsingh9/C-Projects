@@ -1,0 +1,16 @@
+# Compiled object files
+*.o
+*.obj
+
+# Compiled executables
+project.exe
+project
+
+# Data files
+data/*.dat
+data/*.txt
+!data/.keep
+
+# Temporary files
+*~
+*.swp
