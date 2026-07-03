@@ -153,3 +153,68 @@ void withdrawMoney(void) {
 
     free(accounts);
 }
+
+void checkBalance(void) {
+    int accNum;
+    Account *accounts = NULL;
+    
+    printHeader("CHECK BALANCE");
+    
+    printf("Enter Account Number: ");
+    if (scanf("%d", &accNum) != 1) {
+        clearInputBuffer();
+        printError("Invalid account number format.");
+        return;
+    }
+    clearInputBuffer();
+
+    int count = loadAllAccounts(&accounts);
+    if (count == 0 || accounts == NULL) {
+        printError("No accounts found in the system.");
+        return;
+    }
+
+    int found = 0;
+    for (int i = 0; i < count; i++) {
+        if (accounts[i].accountNumber == accNum) {
+            found = 1;
+            printf("\n--- Account Details ---\n");
+            printf("Account Number: %d\n", accounts[i].accountNumber);
+            printf("Account Holder: %s\n", accounts[i].name);
+            printf("Current Balance: %.2f\n", accounts[i].balance);
+            printf("-----------------------\n");
+            break;
+        }
+    }
+
+    if (!found) {
+        printError("Account not found.");
+    }
+
+    free(accounts);
+}
+
+void viewAllAccounts(void) {
+    Account *accounts = NULL;
+    
+    printHeader("ALL ACCOUNTS");
+    
+    int count = loadAllAccounts(&accounts);
+    if (count == 0 || accounts == NULL) {
+        printf("No accounts to display.\n");
+        return;
+    }
+
+    printf("%-15s %-30s %-15s\n", "Account No", "Account Holder", "Balance");
+    printf("------------------------------------------------------------\n");
+    for (int i = 0; i < count; i++) {
+        printf("%-15d %-30s %.2f\n", 
+               accounts[i].accountNumber, 
+               accounts[i].name, 
+               accounts[i].balance);
+    }
+    printf("------------------------------------------------------------\n");
+    printf("Total Accounts: %d\n", count);
+
+    free(accounts);
+}
